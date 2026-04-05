@@ -1,0 +1,25 @@
+/* Define global variables for a consistent color palette */
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #34495e;
+  --accent-color: #3498db;
+  --background-color: #eaeff2;
+  --surface-color: #ffffff;
+  --text-color: #333333;
+  --border-color: #dcdde1;
+}
+
+/* A standard CSS reset to remove default browser margins/padding */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  padding: 40px 20px;
+}

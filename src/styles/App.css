@@ -1,0 +1,217 @@
+/* The main "paper" container for the CV */
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: var(--surface-color);
+  padding: 40px 50px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary-color);
+  margin-bottom: 40px;
+  border-bottom: 3px solid var(--accent-color);
+  padding-bottom: 15px;
+  font-size: 2.5rem;
+}
+
+/* Individual sections (General, Education, Experience) */
+section {
+  margin-bottom: 35px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+h2 {
+  color: var(--secondary-color);
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- FORM MODE STYLES --- */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Styling the input fields to look modern */
+input, textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+  
+  resize: vertical; 
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+/* --- BUTTON STYLES --- */
+
+button {
+  padding: 10px 20px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+button:active {
+  transform: translateY(2px);
+}
+
+/* Specific style for the "Edit" button to differentiate it from "Submit" */
+.edit-btn {
+  background-color: var(--secondary-color);
+  margin-top: 15px;
+}
+
+.edit-btn:hover {
+  background-color: var(--primary-color);
+}
+
+/* --- VIEW MODE STYLES --- */
+/* Use these classes when mapping over your plain text data */
+
+.view-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.view-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.view-data {
+  font-size: 1.15rem;
+}
+
+.view-subdata {
+  font-size: 0.95rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* --- CARD LAYOUT --- */
+.card {
+  background-color: var(--surface-color);
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  margin-bottom: 30px;
+}
+
+/* --- DIVIDERS --- */
+hr {
+  border: 0;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 25px 0;
+}
+
+/* --- BUTTON SPECIFICS --- */
+.button-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.add-btn {
+  background-color: #2ecc71; /* A nice green for adding */
+  margin-bottom: 20px;
+}
+
+.add-btn:hover {
+  background-color: #27ae60;
+}
+
+.del-btn {
+  background-color: #e74c3c; /* Red for deletion */
+  margin-top: 5px;
+  margin-bottom: 15px;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+}
+
+.del-btn:hover {
+  background-color: #c0392b;
+}
+
+/* Remove margin-top from the submit button when it's inside a row */
+.button-row button {
+  margin-top: 0;
+}
+
+/* Styling for the new Print button */
+.print-btn {
+  background-color: #9b59b6;
+  width: 100%;
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+  padding: 15px;
+}
+
+.print-btn:hover {
+  background-color: #8e44ad;
+}
+
+/* --- THE PRINT MEDIA QUERY --- */
+/* Everything inside this block ONLY applies when the print dialog opens */
+@media print {
+  /* 1. Reset the background and margins so it looks like a white piece of paper */
+  body, .app-container {
+    background-color: white;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    max-width: 100%;
+  }
+
+  /* 2. Hide ALL buttons and headers across the entire app */
+  button, .add-btn, .del-btn, .button-row, .header-controls {
+    display: none !important;
+  }
+
+  /* 3. Remove the card borders so it flows nicely as a document */
+  .card, section {
+    border: none;
+    box-shadow: none;
+    margin-bottom: 15px;
+    padding: 0;
+  }
+
+  /* 4. Optional: Force a page break before sections if needed */
+  .card {
+    page-break-inside: avoid;
+  }
+}
