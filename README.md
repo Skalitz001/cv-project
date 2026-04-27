@@ -1,16 +1,93 @@
-# React + Vite
+# CV Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A browser-based CV builder built with React and Vite. The application lets users enter general information, education history, and work experience, then switch each section into a clean display mode that can be printed or exported as a PDF through the browser print dialog.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Editable general information section for name, email, and phone number.
+- Dynamic education and experience sections with support for multiple entries.
+- Add and delete controls for repeated education and experience records.
+- Local persistence through `localStorage`, so submitted data remains available after a page refresh.
+- Print-friendly styling that removes app controls and formats the saved CV content for document output.
+- Responsive CSS layout for desktop and smaller screens.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite 8
+- JavaScript
+- CSS custom properties and media queries
+- Browser APIs: `localStorage`, `crypto.randomUUID()`, and `window.print()`
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+cv-project/
+|-- index.html
+|-- package.json
+|-- src/
+|   |-- App.jsx
+|   |-- main.jsx
+|   |-- components/
+|   |   |-- Education.jsx
+|   |   |-- Experience.jsx
+|   |   `-- GeneralInfo.jsx
+|   `-- styles/
+|       |-- App.css
+|       `-- index.css
+`-- vite.config.js
+```
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+Run linting:
+
+```bash
+npm run lint
+```
+
+## Usage
+
+1. Fill in the general information, education, and experience forms.
+2. Submit each section to switch it from edit mode to display mode.
+3. Use the edit controls to revise submitted content.
+4. Use the add and delete controls to manage multiple education or experience entries.
+5. Select `Print / Export PDF` to open the browser print dialog and save or print the formatted CV.
+
+## Data Persistence
+
+The app stores submitted data in the browser using these `localStorage` keys:
+
+- `info-cv`
+- `education-cv`
+- `experience-cv`
+
+This keeps CV data available in the same browser until the user clears site data or local storage.
+
+## Code Quality
+
+The project uses ESLint with the Vite React configuration, React Hooks rules, React Refresh checks, and recommended JavaScript rules. Run `npm run lint` before submitting changes.

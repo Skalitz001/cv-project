@@ -42,7 +42,7 @@ function EducationSection() {
         setIsEditing(false);
     }
 
-    function handleEdit(event) {
+    function handleEdit() {
         setEducationData(submittedData);
         setIsEditing(true);
     }
